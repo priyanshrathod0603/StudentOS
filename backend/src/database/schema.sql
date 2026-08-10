@@ -2,6 +2,8 @@ create extension if not exists pgcrypto;
 create type user_role as enum ('student', 'admin');
 create type attendance_status as enum ('present', 'absent', 'late', 'holiday', 'cancelled', 'recovery', 'extra');
 create type transaction_type as enum ('income', 'expense', 'transfer', 'investment', 'savings');
+alter type transaction_type add value if not exists 'borrow';
+alter type transaction_type add value if not exists 'lend';
 create type priority_level as enum ('low', 'medium', 'high', 'urgent');
 create type reminder_frequency as enum ('none', 'daily', 'weekly', 'monthly');
 
@@ -99,6 +101,8 @@ create table if not exists finance_accounts (
   name text not null,
   type text not null,
   balance numeric(12,2) not null default 0,
+  currency text not null default 'USD',
+  is_default boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -109,7 +113,12 @@ create table if not exists finance_transactions (
   account_id uuid references finance_accounts(id) on delete set null,
   type transaction_type not null,
   amount numeric(12,2) not null,
+  title text,
+  category text,
   description text,
+  notes text,
+  recurring boolean not null default false,
+  recurring_period text,
   occurred_at timestamptz not null default now(),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

@@ -13,6 +13,9 @@ import { CalendarPage } from '@/calendar/CalendarPage'
 import { NotesPage } from '@/notes/NotesPage'
 import { AssignmentsPage } from '@/assignments/AssignmentsPage'
 import { ReportsPage } from '@/dashboard/ReportsPage'
+import { HabitsPage } from '@/habits/HabitsPage'
+import { NotificationsPage } from '@/notifications/NotificationsPage'
+import { SubjectsPage } from '@/subjects/SubjectsPage'
 import { ErrorBoundaryPage } from '@/routes/ErrorBoundaryPage'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
 import { PublicRoute } from '@/routes/PublicRoute'
@@ -55,7 +58,10 @@ export const router = createBrowserRouter([
           { path: 'calendar', element: <CalendarPage /> },
           { path: 'notes', element: <NotesPage /> },
           { path: 'assignments', element: <AssignmentsPage /> },
+          { path: 'habits', element: <HabitsPage /> },
           { path: 'reports', element: <ReportsPage /> },
+          { path: 'notifications', element: <NotificationsPage /> },
+          { path: 'subjects', element: <SubjectsPage /> },
           { path: '*', element: <ErrorBoundaryPage /> },
         ],
       },

@@ -8,6 +8,8 @@ export type ModuleName =
   | 'notes'
   | 'assignments'
   | 'reports'
+  | 'habits'
+  | 'notifications'
 
 export interface NavItem {
   name: ModuleName
@@ -26,7 +28,9 @@ export const NAV_ITEMS: NavItem[] = [
   { name: 'calendar', label: 'Calendar', icon: 'Calendar', href: '/calendar' },
   { name: 'notes', label: 'Notes', icon: 'FileText', href: '/notes' },
   { name: 'assignments', label: 'Assignments', icon: 'ClipboardList', href: '/assignments' },
+  { name: 'habits', label: 'Habits', icon: 'Target', href: '/habits' },
   { name: 'reports', label: 'Reports', icon: 'BarChart3', href: '/reports' },
+  { name: 'notifications', label: 'Notifications', icon: 'Bell', href: '/notifications' },
 ]
 
 export interface EmptyStateConfig {

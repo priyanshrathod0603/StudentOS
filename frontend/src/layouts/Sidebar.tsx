@@ -17,6 +17,8 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   FileText: LucideIcons.FileText,
   ClipboardList: LucideIcons.ClipboardList,
   BarChart3: LucideIcons.BarChart3,
+  Target: LucideIcons.Target,
+  Bell: LucideIcons.Bell,
   LogOut: LucideIcons.LogOut,
   ChevronLeft: LucideIcons.ChevronLeft,
   ChevronRight: LucideIcons.ChevronRight,
