@@ -255,17 +255,16 @@ function MonthView({
                 key={`${weekIndex}-${dayIndex}`}
                 onClick={() => onDateChange(new Date(year, month, dayNumber))}
                 className={cn(
-                  'relative aspect-square p-1 rounded-lg transition-colors text-left',
+                  'relative p-1 rounded-lg transition-colors text-left min-h-[70px] sm:min-h-[90px] lg:min-h-[110px]',
                   isToday && 'bg-primary-light ring-2 ring-primary',
                   isSelected && 'ring-2 ring-blue-500',
                   'hover:bg-border-light/50'
                 )}
-                style={{ minHeight: '100px' }}
               >
                 <span className={cn('text-sm font-medium', isToday && 'text-primary', isSelected && 'text-blue-600')}>
                   {dayNumber}
                 </span>
-                <div className="mt-1 space-y-0.5 max-h-[80px] overflow-y-auto">
+                <div className="mt-1 space-y-0.5 max-h-[60px] overflow-y-auto">
                   {dayEvents.slice(0, 4).map(event => (
                     <div
                       key={event.id}

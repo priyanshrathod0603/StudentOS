@@ -271,12 +271,12 @@ function StatCard({ label, value, icon: Icon, color, bg, trend, prefix = '$' }: 
 }) {
   return (
     <Card variant="hover" padding="md">
-      <CardContent className="p-4 sm:p-6">
+      <CardContent className="p-3 sm:p-4">
         <div className="flex items-center justify-between">
           <div className="min-w-0">
             <p className="text-xs sm:text-sm font-medium text-muted truncate">{label}</p>
             <div className="flex items-end gap-2 mt-1">
-              <p className="text-2xl sm:text-3xl font-bold text-text">{prefix}{value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+              <p className="text-xl sm:text-2xl font-bold text-text">{prefix}{value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
               {trend && (
                 <span className={cn('text-xs font-semibold flex items-center gap-0.5', trend.positive ? 'text-green-600' : 'text-red-600')}>
                   <ArrowUpRight className="h-3 w-3" />
@@ -285,8 +285,8 @@ function StatCard({ label, value, icon: Icon, color, bg, trend, prefix = '$' }: 
               )}
             </div>
           </div>
-          <div className={`p-2.5 sm:p-3 rounded-xl ${bg} flex-shrink-0`}>
-            <Icon className={`h-5 w-5 sm:h-6 sm:w-6 ${color}`} aria-hidden="true" />
+          <div className={`p-2 sm:p-2.5 rounded-xl ${bg} flex-shrink-0`}>
+            <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${color}`} aria-hidden="true" />
           </div>
         </div>
       </CardContent>
@@ -798,7 +798,7 @@ export function FinancePage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0 }}>
           <StatCard label="Balance" value={balance} icon={Wallet} color="text-primary" bg="bg-primary-light" prefix="" />
         </motion.div>
@@ -814,13 +814,13 @@ export function FinancePage() {
       </div>
 
       <Tabs value={activeTab} onValueChange={(v: string) => setActiveTab(v as any)} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-6">
-          <TabsTrigger value="transactions" onClick={() => setActiveTab('transactions')}>Transactions</TabsTrigger>
-          <TabsTrigger value="accounts" onClick={() => setActiveTab('accounts')}><Wallet className="h-4 w-4 mr-1" /> Accounts</TabsTrigger>
-          <TabsTrigger value="budgets" onClick={() => setActiveTab('budgets')}><Target className="h-4 w-4 mr-1" /> Budgets</TabsTrigger>
-          <TabsTrigger value="goals" onClick={() => setActiveTab('goals')}><PiggyBank className="h-4 w-4 mr-1" /> Goals</TabsTrigger>
-          <TabsTrigger value="friends" onClick={() => setActiveTab('friends')}><Users className="h-4 w-4 mr-1" /> Friends</TabsTrigger>
-          <TabsTrigger value="analytics" onClick={() => setActiveTab('analytics')}><BarChart3 className="h-4 w-4 mr-1" /> Analytics</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-3 md:grid-cols-6 gap-2">
+          <TabsTrigger value="transactions" onClick={() => setActiveTab('transactions')} className="flex flex-col items-center gap-1 px-2 py-2">Transactions</TabsTrigger>
+          <TabsTrigger value="accounts" onClick={() => setActiveTab('accounts')} className="flex flex-col items-center gap-1 px-2 py-2"><Wallet className="h-4 w-4" /> <span>Accounts</span></TabsTrigger>
+          <TabsTrigger value="budgets" onClick={() => setActiveTab('budgets')} className="flex flex-col items-center gap-1 px-2 py-2"><Target className="h-4 w-4" /> <span>Budgets</span></TabsTrigger>
+          <TabsTrigger value="goals" onClick={() => setActiveTab('goals')} className="flex flex-col items-center gap-1 px-2 py-2"><PiggyBank className="h-4 w-4" /> <span>Goals</span></TabsTrigger>
+          <TabsTrigger value="friends" onClick={() => setActiveTab('friends')} className="flex flex-col items-center gap-1 px-2 py-2"><Users className="h-4 w-4" /> <span>Friends</span></TabsTrigger>
+          <TabsTrigger value="analytics" onClick={() => setActiveTab('analytics')} className="flex flex-col items-center gap-1 px-2 py-2"><BarChart3 className="h-4 w-4" /> <span>Analytics</span></TabsTrigger>
         </TabsList>
 
         <TabsContent value="transactions" activeValue={activeTab}>
